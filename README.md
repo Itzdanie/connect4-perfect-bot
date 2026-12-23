@@ -1,15 +1,18 @@
-# Connect 4 with a perfect Player 1 bot
+# Connect 4 bot that always wins going first
 
-ECEN 4293 midterm. Extends the Lab 2 Connect 4 game (7x6) with a CPU player
-that, moving first, always wins.
+Connect 4 in Python, with a computer player you can't beat if it moves first. It doesn't search
+ahead. It looks up its moves in a solution someone else published, and one of the tests plays it
+against every possible set of replies to make sure it holds up.
+
+This was my midterm for ECEN 4293 (Numerical Methods) at Oklahoma State, fall 2026, built on my Lab 2
+Connect 4 game. The solution data isn't mine. It's from [WeakC4](https://github.com/2swap/WeakC4) by
+2swap.
 
 ## How it works
 
-The bot uses the WeakC4 weak solution of Connect 4 (see Credits). The
-solution is a small book of positions plus 481 "steady state" diagrams, and
-choosing a move needs no search. It only guarantees a win for the player who
-moves first and follows it from move 1. It cannot help the second player, so
-the perfect bot is always Player 1. It wins, but not necessarily quickly.
+WeakC4 is a small book of positions plus 481 "steady state" diagrams. It only
+guarantees a win for the player who moves first and follows it from move 1, so
+the perfect bot is always Player 1. It will win, but it may take its time.
 
 - `weakc4.py`: book lookup, mirror handling and diagram queries.
 - `player.py`: `PerfectPlayer` (WeakC4), `RuleBasedPlayer` (win, block,
